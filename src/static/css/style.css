@@ -781,7 +781,8 @@ a.change-title:hover { text-decoration-color: var(--accent); }
 .version-sources ul { margin: 0.75rem 0 0 1.1rem; display: grid; gap: 0.4rem; }
 @media (max-width: 700px) {
   .migration-pair { grid-template-columns: 1fr; }
-  .version-selects { display: grid; grid-template-columns: 1fr 1fr; }
+  /* One select per row on phones. Side by side, each got about half the width and cut off labels like "Python 2.7 (baseline)". */
+  .version-selects { display: grid; grid-template-columns: 1fr; }
   .version-selects select { min-width: 0; width: 100%; }
   .version-block h2 { font-size: 1.25rem; }
 }
@@ -869,7 +870,6 @@ a.change-title:hover { text-decoration-color: var(--accent); }
 @media (max-width: 700px) {
   .view-switch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .view-tab { padding: 0.3rem 0.5rem; font-size: 0.85rem; line-height: 1.2; }
-  #panel-available .version-selects { grid-template-columns: 1fr; }
 }
 /* Grid items must be allowed to shrink, or a long code line widens the whole page */
 .feature-index, .change-list { grid-template-columns: minmax(0, 1fr); }

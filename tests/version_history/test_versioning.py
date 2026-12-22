@@ -500,6 +500,22 @@ class VersionPageRenderingTests(unittest.TestCase):
         self.assertNotIn("isNestedPage", runtime)
         self.assertIn(".track-tab", styles)
 
+    def test_the_range_selects_get_a_full_row_each_on_phones(self) -> None:
+        """Side by side they got about half the width each, so labels such as "Python 2.7 (baseline)" were cut off on a phone."""
+        styles = (ROOT / "src" / "static" / "css" / "style.css").read_text(encoding="utf-8")
+        blocks, at = [], 0
+        while (start := styles.find("@media (max-width: 700px)", at)) != -1:  # the stylesheet has several of these blocks
+            opened, depth = styles.index("{", start), 0
+            for position in range(opened, len(styles)):
+                depth += {"{": 1, "}": -1}.get(styles[position], 0)
+                if depth == 0:
+                    break
+            blocks.append(styles[opened:position])
+            at = position
+        phone = "\n".join(blocks)
+        self.assertRegex(phone, r"\.version-selects\s*\{[^}]*grid-template-columns:\s*1fr\s*;")
+        self.assertNotRegex(styles, r"\.version-selects\s*\{[^}]*grid-template-columns:\s*[^;}]*1fr\s+1fr")
+
 
 def _without_node_history(data: dict, slug: str) -> dict:
     copied = copy.deepcopy(data)
