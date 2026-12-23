@@ -28,10 +28,17 @@ def render_head(data: dict[str, Any], page_rel: str, title: str, description: st
     meta = (
         f'\n  <meta name="description" content="{html.escape(description, quote=True)}">' if description else ""
     )
+    icons = relative_asset_path(page_rel, "favicon")
     return f'''<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(title)}</title>{meta}
+  <link rel="icon" href="{icons}/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="{icons}/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{icons}/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{icons}/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{icons}/apple-touch-icon.png">
+  <link rel="manifest" href="{icons}/site.webmanifest">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="{css_path}">
   {language_theme_style(data)}
