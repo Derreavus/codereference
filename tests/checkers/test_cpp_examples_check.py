@@ -177,12 +177,12 @@ class CheckerSetupTests(unittest.TestCase):
         self.assertNotRegex(setup, r"curl[^\n]*\|\s*tar", "a download must never be piped straight into tar")
         self.assertRegex(setup, r"(?m)^mm_version=\d+\.\d+\.\d+-\d+$")
         self.assertRegex(setup, r"(?m)^mm_sha256=[0-9a-f]{64}$")
-        self.assertIn("releases/download/${mm_version}/micromamba-linux-64", setup)
+        self.assertIn("conda-forge/linux-64/micromamba-${mm_version}.tar.bz2", setup)
         download = re.search(r"(?m)^curl .*", setup).group(0)
         self.assertRegex(download, r"\s-\w*f", "curl needs -f, or an HTTP error page is saved as if it were the download")
         self.assertIn("--retry", download)
         self.assertLess(setup.index("curl "), setup.index("sha256sum -c"), "the checksum is checked after the download")
-        self.assertLess(setup.index("sha256sum -c"), setup.index('chmod +x "$mm"'), "and before the file can be run")
+        self.assertLess(setup.index("sha256sum -c"), setup.index("tar -xjf"), "and before the package is unpacked")
 
     def test_every_network_step_is_retried(self) -> None:
         for number, line in enumerate(self.setup_script().splitlines(), start=1):

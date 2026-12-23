@@ -48,17 +48,17 @@ for v in 14 15 16 17 18 19 20; do
 done
 
 echo "Installing micromamba"
-# A pinned release from GitHub, checked against the checksum published beside it. curl -f makes an HTTP error a failure. The script used to pipe
-# `curl -Ls` straight into tar, which hands tar whatever the server sent, error pages included, and a bad response only showed up as "not a bzip2 file".
-# To move to a newer release, change both lines below; the checksum is in the micromamba-linux-64.sha256 file published next to the download.
+# A pinned conda-forge package, checked against a pinned SHA-256. The GitHub release of the same version is not used: mamba-org rebuilt and
+# replaced its files under the same version number on 2026-12-18, which broke this check. curl -f makes an HTTP error a failure.
+# To move to a newer build, change both lines below; the checksum is the package's sha256 in conda-forge's linux-64 repodata.json.
 mm_version=2.10.0-0
-mm_sha256=701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd
-mkdir -p "$tmp/mm/bin"
+mm_sha256=9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b
+mkdir -p "$tmp/mm"
+curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o "$tmp/mm.tar.bz2" \
+  "https://conda.anaconda.org/conda-forge/linux-64/micromamba-${mm_version}.tar.bz2"
+echo "${mm_sha256}  $tmp/mm.tar.bz2" | sha256sum -c -
+tar -xjf "$tmp/mm.tar.bz2" -C "$tmp/mm" bin/micromamba
 mm="$tmp/mm/bin/micromamba"
-curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o "$mm" \
-  "https://github.com/mamba-org/micromamba-releases/releases/download/${mm_version}/micromamba-linux-64"
-echo "${mm_sha256}  ${mm}" | sha256sum -c -
-chmod +x "$mm"
 export MAMBA_ROOT_PREFIX="$tmp/mamba-root"
 sudo mkdir -p /opt && sudo chown "$USER" /opt
 
