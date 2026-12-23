@@ -123,6 +123,8 @@ def validate_spec(spec: Any, data: dict[str, Any]) -> list[str]:
         problem = _text_problem(spec["name"], "name", LIMITS["name"])
         if problem:
             problems.append(problem)
+        elif "<" in spec["name"] or ">" in spec["name"]:
+            problems.append("name: must not contain '<' or '>'")
         elif spec["name"].casefold() in {l["name"].casefold() for l in data["languages"]}:
             problems.append(f"name: '{spec['name']}' is already on the site")
 

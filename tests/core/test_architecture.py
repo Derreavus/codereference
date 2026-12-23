@@ -67,7 +67,7 @@ class SixthLanguageTests(unittest.TestCase):
         rules = [line.split(" {")[0].replace(".", "|", 1).split("|")[0] for line in css.splitlines()]
         for language in self.data["languages"]:
             count = sum(1 for line in css.splitlines() if f".{language['slug']}" in line)
-            self.assertEqual(count, 7, language["slug"])
+            self.assertEqual(count, 8, language["slug"])  # seven rules, plus the light-theme text color
         self.assertTrue(rules)
 
     def test_javascript_is_themed_like_the_other_languages(self) -> None:

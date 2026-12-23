@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 # Content tables are wrapped in a scroll container at render time; compare against the unwrapped markup.
-TABLE_WRAPPER = re.compile(r'<div class="table-scroll scroll-fade">(<table\b.*?</table>)</div>', re.DOTALL)
+TABLE_WRAPPER = re.compile(r'<div class="table-scroll scroll-fade"[^>]*>(<table\b.*?</table>)</div>', re.DOTALL)
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "dist"

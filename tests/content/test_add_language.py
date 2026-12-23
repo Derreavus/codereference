@@ -241,15 +241,18 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_text_from_a_proposal_is_always_escaped(self) -> None:
         hostile = "<script>alert(1)</script>"
-        spec = make_spec(name="<b>Quillscript</b>", description=hostile, version_label=hostile, compare={label: hostile for label in make_spec()["compare"]})
+        spec = make_spec(description=hostile, version_label=hostile, compare={label: hostile for label in make_spec()["compare"]})
         data = ls.scaffold(spec, DATA)
         validate_data_model(copy.deepcopy(data))
         language = next(l for l in get_languages(data) if l["slug"] == "quillscript")
         pages = [render_language_page(language, data, page_rel="quillscript/index.html"), render_home_page(data), render_compare_page(data)]
         for page in pages:
             self.assertNotIn(hostile, page)
-            self.assertNotIn("<b>Quillscript</b>", page)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", pages[2])
+
+    def test_a_name_with_markup_is_refused(self) -> None:
+        for name in ("<img src=x onerror=alert(1)>", "Quill<b>", "a > b"):
+            self.assertIn("name: must not contain '<' or '>'", ls.validate_spec(make_spec(name=name), DATA), name)
 
     def test_follow_ups_list_what_the_scaffold_cannot_write(self) -> None:
         notes = ls.follow_ups(ls.normalise_spec(make_spec(release_notes="https://docs.quillscript.example/news", extra_sections=["Coroutines"])))

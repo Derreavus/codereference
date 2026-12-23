@@ -16,7 +16,7 @@ TABLE_PATTERN = re.compile(r"<table\b.*?</table>", re.DOTALL)
 
 def wrap_tables(body_html: str) -> str:
     """Give each content table its own horizontal scroller so wide tables never widen the page."""
-    return TABLE_PATTERN.sub(lambda match: f'<div class="table-scroll scroll-fade">{match.group(0)}</div>', body_html)
+    return TABLE_PATTERN.sub(lambda match: f'<div class="table-scroll scroll-fade" tabindex="0" role="group" aria-label="Scrollable table">{match.group(0)}</div>', body_html)
 
 
 def _since_text(track: dict[str, Any], version: dict[str, Any], event: dict[str, Any]) -> str:
@@ -194,12 +194,12 @@ def render_language_page(language: dict[str, Any], data: dict[str, Any], page_re
       </div>
     </aside>
 
-    <article class="content">
+    <main class="content">
       <h1>{html.escape(language["name"]) } Syntax Reference</h1>
       <span class="lang-tag {html.escape(language["slug"])}">{html.escape(language.get("version_label", ""))}</span>
       {history_link_html}
       {' '.join(topic_html)}
-    </article>
+    </main>
   </div>
 
   <script src="{js_path}"></script>

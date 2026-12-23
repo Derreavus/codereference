@@ -35,6 +35,12 @@ RULES = """\
 """
 
 
+# Language colors are picked for the dark theme. On the light theme the same text is darkened so it stays readable.
+LIGHT_RULE = """\
+[data-theme="light"] :is(.language-option.{slug}:hover, .language-option.{slug}[aria-current="page"], .hero-card.{slug} h2, .lang-tag.{slug}, .cmd-hit-lang.{slug}, .quad-card-header.{slug}) {{ color: color-mix(in srgb, {color} 40%, #000); }}
+"""
+
+
 def language_theme_css(data: dict[str, Any]) -> str:
     blocks: list[str] = []
     for language in sorted(data["languages"], key=lambda l: int(l["order"])):
@@ -42,6 +48,7 @@ def language_theme_css(data: dict[str, Any]) -> str:
         # Without an explicit text color, blend with the page text color so it adapts to either theme.
         text = language.get("color_text") or f"color-mix(in srgb, {color} 60%, var(--text))"
         blocks.append(RULES.format(slug=language["slug"], color=color, text=text, on=readable_on(color)))
+        blocks.append(LIGHT_RULE.format(slug=language["slug"], color=color))
     return "".join(blocks)
 
 

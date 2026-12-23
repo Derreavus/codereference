@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -127,7 +128,7 @@ class DataSourceTests(unittest.TestCase):
         self.assertIn('class="sidebar-scroll scroll-fade"', page)
         for lang in self.data["languages"]:
             rendered = render_language_page(lang, self.data, page_rel=f"{lang['slug']}/index.html")
-            self.assertEqual(rendered.count("<table"), rendered.count('<div class="table-scroll scroll-fade"><table'))
+            self.assertEqual(rendered.count("<table"), len(re.findall(r'<div class="table-scroll scroll-fade"[^>]*><table', rendered)))
 
     def test_scroll_cues_replace_visible_scrollbars_in_runtime_assets(self) -> None:
         runtime = (ROOT / "src" / "static" / "js" / "main.js").read_text(encoding="utf-8")

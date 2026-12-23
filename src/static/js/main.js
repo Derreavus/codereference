@@ -107,7 +107,7 @@
         others
           .map((l) => {
             const href = "../" + LANG_META[l].path + "#" + concept[l];
-            return '<a class="xlang-link ' + l + '" href="' + href + '">' + LANG_META[l].label + "</a>";
+            return '<a class="xlang-link ' + l + '" href="' + href + '">' + escapeHtml(LANG_META[l].label) + "</a>";
           })
           .join(" ");
       const h2 = section.querySelector("h2");
@@ -714,7 +714,7 @@
         a.className = "cmd-hit" + (idx === 0 ? " active" : "");
         a.setAttribute("role", "option");
         a.innerHTML =
-          '<span class="cmd-hit-lang ' + item.lang + '">' + LANG_META[item.lang].label + "</span>" +
+          '<span class="cmd-hit-lang ' + item.lang + '">' + escapeHtml(LANG_META[item.lang].label) + "</span>" +
           '<span class="cmd-hit-title">' + escapeHtml(item.title) + "</span>" +
           (item.lang === currentLang ? '<span class="cmd-hit-here">this page</span>' : "");
         a.addEventListener("mouseenter", function () { setActive(idx); });
@@ -885,7 +885,8 @@
     sections.forEach(function (section, i) {
       const nav = document.createElement("nav");
       nav.className = "section-nav";
-      nav.setAttribute("aria-label", "Section navigation");
+      const heading = section.querySelector("h2");
+      nav.setAttribute("aria-label", "Section navigation, " + ((heading && heading.textContent) || section.id));
       if (i > 0) {
         const prev = sections[i - 1];
         const a = document.createElement("a");
@@ -913,7 +914,7 @@
   addPrevNext();
 
   function addBreadcrumbs() {
-    const article = document.querySelector("article.content");
+    const article = document.querySelector("main.content");
     if (!article || !currentLang || article.querySelector(".breadcrumbs")) return;
     const h1 = article.querySelector("h1");
     if (!h1) return;
@@ -922,7 +923,7 @@
     nav.setAttribute("aria-label", "Breadcrumb");
     nav.innerHTML =
       '<a href="../index.html">' + (siteInfo.brand_short || "Home") + '</a><span class="bc-sep">/</span>' +
-      '<span class="bc-current">' + LANG_META[currentLang].label + "</span>";
+      '<span class="bc-current">' + escapeHtml(LANG_META[currentLang].label) + "</span>";
     article.insertBefore(nav, h1);
   }
 
