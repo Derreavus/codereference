@@ -6,7 +6,7 @@ CodeReference brings syntax, concepts, practical patterns, common pitfalls and v
 
 ## Website
 
-**[Open CodeReference](https://derreavus.github.io/polyglot-syntax-reference/)**
+**[Open CodeReference](https://derreavus.github.io/codereference/)**
 
 The website is the primary way to use the reference.
 
@@ -233,8 +233,8 @@ The project is a static website.
 To work on the project locally:
 
 ```bash
-git clone https://github.com/Derreavus/polyglot-syntax-reference.git
-cd polyglot-syntax-reference
+git clone https://github.com/Derreavus/codereference.git
+cd codereference
 ```
 
 For local preview and build instructions, see [Local preview](#local-preview). Before submitting, run the checks listed in [TEMPLATE.md](TEMPLATE.md#verify) or the relevant CI checks. They cover HTML, links, syntax formatting, and accidental changes to code examples.
@@ -251,6 +251,6 @@ See [`LICENSE`](LICENSE) for the full license text.
 
 ## Repository
 
-**GitHub:** [Derreavus/polyglot-syntax-reference](https://github.com/Derreavus/polyglot-syntax-reference)
+**GitHub:** [Derreavus/codereference](https://github.com/Derreavus/codereference)
 
-**Website:** [derreavus.github.io/polyglot-syntax-reference](https://derreavus.github.io/polyglot-syntax-reference/)
+**Website:** [derreavus.github.io/codereference](https://derreavus.github.io/codereference/)

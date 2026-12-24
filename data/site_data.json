@@ -50,7 +50,7 @@
     "propose_concepts_intro": "Tick every shared concept the language has. Each one becomes a topic that a maintainer writes.",
     "propose_review_heading": "What a maintainer checks",
     "propose_button": "Open the proposal form",
-    "propose_form_url": "https://github.com/Derreavus/polyglot-syntax-reference/issues/new?template=add-language.yml"
+    "propose_form_url": "https://github.com/Derreavus/codereference/issues/new?template=add-language.yml"
   },
   "categories": [
     {
