@@ -2,11 +2,10 @@
 """Build the site and serve dist/ for manual preview, rebuilding when sources change.
 
 Usage:
-    python scripts/serve_staging.py
-    python scripts/serve_staging.py --port 8123 --no-watch
+    python scripts/dev/serve_staging.py
+    python scripts/dev/serve_staging.py --port 8123 --no-watch
 
-The page you open is always the contents of dist/. The pages at the repository
-root are an older frozen copy and are never served by this script.
+The page you open is always the contents of dist/.
 """
 
 from __future__ import annotations

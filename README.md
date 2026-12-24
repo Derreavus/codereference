@@ -97,11 +97,11 @@ The authored content and site configuration live in [data/site_data.json](data/s
 
 The build writes the complete site to `dist/`, which is gitignored and rebuilt from scratch on every run. Running the build changes local files only; it does not publish or push anything.
 
-> **Transitional note:** the pages, `css/` and `js/` at the repository root are the last generated copy, kept only so GitHub Pages keeps serving the site until it is switched to Actions-based deployment. They are no longer updated by the build and are removed after the switch. Edit `data/site_data.json` and `src/static/` instead.
+Pushing to `main` builds the site and deploys `dist/` to GitHub Pages through [.github/workflows/pages.yml](.github/workflows/pages.yml). The deployment does not wait for CI, so push a commit to `main` only after CI has passed on it.
 
 ### Content model
 
-The JSON holds language metadata, homepage content, sections and topic bodies (`content_html`), concept mappings, search terms, comparison rows and version history. The build checks that topics are rendered; parity validation checks page coverage and browser data. `content_html` is authored repository content and treated as trusted HTML. The one-time importer [scripts/content/import_legacy_content.py](scripts/content/import_legacy_content.py) can import topic content from a specified Git revision.
+The JSON holds language metadata, homepage content, sections and topic bodies (`content_html`), concept mappings, search terms, comparison rows and version history. The build checks that topics are rendered; parity validation checks page coverage and browser data. `content_html` is authored repository content and treated as trusted HTML.
 
 The generated language registry supplies the header menu, homepage cards, search and comparison picker. Adding a language to the data updates these automatically; no language-specific navigation links are needed.
 
@@ -121,7 +121,7 @@ Then open:
 
 - http://127.0.0.1:8000/
 
-Use this script or open files inside `dist/` to preview current output. A server started at the repository root (for example, an editor's "Go Live" or `python -m http.server`) serves the frozen legacy pages instead. If the port is already in use, stop the other preview server or choose another port.
+Use this script or open files inside `dist/` to preview current output. A server started at the repository root does not serve the site, because the pages exist only in `dist/`. If the port is already in use, stop the other preview server or choose another port.
 
 Run checks with `python -m unittest discover -s tests` and the scripts in `scripts/validate/`.
 
@@ -205,6 +205,8 @@ To propose a language, use **Propose a language** in the home page footer. A mai
 ## Project Status
 
 CodeReference currently covers C++, C#, JavaScript, Python and Rust, each with version history. Ongoing work focuses on accuracy, checking examples against real tools, accessibility and making it easier to move between references.
+
+Version history does not yet include some recent releases, among them .NET 11 and C# 15, Visual Studio 2026 and the newest Rust releases.
 
 ---
 

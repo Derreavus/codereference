@@ -222,11 +222,9 @@ class CSharpVersionDataTests(unittest.TestCase):
         self.assertEqual(lifecycle_state(records, CSHARP, orders[CSHARP], orders[CSHARP]["cs9.0"]), "available")
         self.assertNotIn(NETFX, records["history"], "records are never listed on the .NET Framework track")
 
-    def test_the_language_label_names_the_current_versions_and_matches_the_source_page(self) -> None:
+    def test_the_language_label_names_the_current_versions(self) -> None:
         language = next(l for l in self.data["languages"] if l["slug"] == LANG)
         self.assertEqual(language["version_label"], "C# 14 / .NET 10 · modern .NET")
-        source = (ROOT / "csharp" / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f'<span class="lang-tag csharp">{language["version_label"]}</span>', source)
 
 
 class CSharpVersionPageTests(unittest.TestCase):

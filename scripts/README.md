@@ -4,9 +4,9 @@ Everything here is run from the command line. Scripts find the repository from t
 
 | Folder | What it is for | May it name a language? |
 |---|---|---|
-| `validate/` | Checks on the built site and the data: links, HTML structure, content lint, and parity with the legacy pages. Run `python renderer/build_site.py` first, because most of them read `dist/`. | No |
+| `validate/` | Checks on the built site and the data: links, HTML structure, content lint, and that every topic and the browser hooks are in the built pages. Run `python renderer/build_site.py` first, because most of them read `dist/`. | No |
 | `check/` | Per-language checkers that compare the version-history data and its examples with the real language. | Yes, by design |
-| `content/` | Tools that change the data: the one-time legacy importer, and `add_language.py`, which scaffolds a proposed language (see below). | No |
+| `content/` | Tools that change the data: `add_language.py`, which scaffolds a proposed language (see below). | No |
 | `dev/` | Local helpers, such as `serve_staging.py`, which builds and serves the site. | No |
 | `lib/` | Helpers shared by the other scripts (`language_registry.py`). | No |
 
