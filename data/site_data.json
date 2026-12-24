@@ -1683,6 +1683,51 @@
       "javascript": "let x = 42;"
     },
     {
+      "concept": "variables",
+      "label": "Variable",
+      "python": "x = 42",
+      "rust": "let x = 42;",
+      "cpp": "auto x = 42;",
+      "csharp": "var x = 42;",
+      "javascript": "let x = 42;"
+    },
+    {
+      "concept": "variables",
+      "label": "Constant",
+      "python": "X = 42 (convention)",
+      "rust": "const X: i32 = 42;",
+      "cpp": "constexpr int X = 42;",
+      "csharp": "const int X = 42;",
+      "javascript": "const X = 42;"
+    },
+    {
+      "concept": "variables",
+      "label": "String literal",
+      "python": "\"hello\"",
+      "rust": "\"hello\" -> &str",
+      "cpp": "\"hello\" / \"hello\"s",
+      "csharp": "\"hello\"",
+      "javascript": "\"hello\" / 'hello'"
+    },
+    {
+      "concept": "variables",
+      "label": "Print",
+      "python": "print(x)",
+      "rust": "println!(\"{x}\");",
+      "cpp": "std::cout << x;",
+      "csharp": "Console.WriteLine(x);",
+      "javascript": "console.log(x);"
+    },
+    {
+      "concept": "variables",
+      "label": "Comment",
+      "python": "# comment",
+      "rust": "// comment",
+      "cpp": "// comment",
+      "csharp": "// comment",
+      "javascript": "// comment"
+    },
+    {
       "concept": "control",
       "label": "Conditional",
       "python": "if/elif/else",
@@ -1720,6 +1765,15 @@
     },
     {
       "concept": "types",
+      "label": "String (borrowed)",
+      "python": "—",
+      "rust": "&str",
+      "cpp": "std::string_view",
+      "csharp": "ReadOnlySpan<char>",
+      "javascript": "— (strings are immutable)"
+    },
+    {
+      "concept": "types",
       "label": "Null / absence",
       "python": "None",
       "rust": "Option<T>",
@@ -1753,6 +1807,15 @@
       "cpp": "std::unordered_set",
       "csharp": "HashSet<T>",
       "javascript": "Set"
+    },
+    {
+      "concept": "collections",
+      "label": "Queue",
+      "python": "deque",
+      "rust": "VecDeque<T>",
+      "cpp": "std::deque<T>",
+      "csharp": "Queue<T>",
+      "javascript": "Array (push / shift)"
     },
     {
       "concept": "functions",
@@ -1800,6 +1863,15 @@
       "javascript": "no native interface"
     },
     {
+      "concept": "generics",
+      "label": "Generics",
+      "python": "list[T]",
+      "rust": "<T: Trait>",
+      "cpp": "template<typename T>",
+      "csharp": "<T>",
+      "javascript": "none (dynamically typed)"
+    },
+    {
       "concept": "ownership",
       "label": "Ownership / lifetime",
       "python": "GC-managed",
@@ -1807,6 +1879,33 @@
       "cpp": "unique_ptr / references",
       "csharp": "GC-managed + refs",
       "javascript": "garbage-collected"
+    },
+    {
+      "concept": "ownership",
+      "label": "Exclusive ownership",
+      "python": "GC",
+      "rust": "T / Box<T>",
+      "cpp": "unique_ptr<T>",
+      "csharp": "GC",
+      "javascript": "GC"
+    },
+    {
+      "concept": "ownership",
+      "label": "Shared ownership",
+      "python": "GC",
+      "rust": "Arc<T>",
+      "cpp": "shared_ptr<T>",
+      "csharp": "GC",
+      "javascript": "GC"
+    },
+    {
+      "concept": "ownership",
+      "label": "Borrow / view",
+      "python": "everything is ref",
+      "rust": "&T / &mut T",
+      "cpp": "T& / string_view",
+      "csharp": "ref / Span<T>",
+      "javascript": "object references"
     },
     {
       "concept": "exceptions",
@@ -1818,13 +1917,67 @@
       "javascript": "try/catch"
     },
     {
+      "concept": "exceptions",
+      "label": "Throw / raise",
+      "python": "raise ValueError()",
+      "rust": "return Err(...)",
+      "cpp": "throw runtime_error()",
+      "csharp": "throw new Exception()",
+      "javascript": "throw new Error()"
+    },
+    {
+      "concept": "exceptions",
+      "label": "Catch",
+      "python": "except E as e:",
+      "rust": "match result",
+      "cpp": "catch (const E&)",
+      "csharp": "catch (E e)",
+      "javascript": "catch (e)"
+    },
+    {
+      "concept": "exceptions",
+      "label": "Result type",
+      "python": "—",
+      "rust": "Result<T,E>",
+      "cpp": "std::expected",
+      "csharp": "exceptions",
+      "javascript": "— (exceptions)"
+    },
+    {
+      "concept": "exceptions",
+      "label": "Propagate",
+      "python": "unhandled raise",
+      "rust": "?",
+      "cpp": "unhandled throw",
+      "csharp": "unhandled throw",
+      "javascript": "unhandled throw"
+    },
+    {
       "concept": "async",
-      "label": "Async entry",
-      "python": "async def",
-      "rust": "async fn",
-      "cpp": "std::async / threads",
-      "csharp": "async Task",
-      "javascript": "async function"
+      "label": "Async function",
+      "python": "async def f():",
+      "rust": "async fn f()",
+      "cpp": "coroutines C++20 / std::async",
+      "csharp": "async Task F()",
+      "javascript": "async function f()"
+    },
+    {
+      "concept": "async",
+      "label": "Await",
+      "python": "await f()",
+      "rust": "f().await",
+      "cpp": "co_await",
+      "csharp": "await f()",
+      "javascript": "await f()"
+    },
+    {
+      "concept": "async",
+      "label": "Task / future",
+      "python": "asyncio.Task",
+      "rust": "Future (tokio)",
+      "cpp": "std::future",
+      "csharp": "Task<T>",
+      "javascript": "Promise"
     },
     {
       "concept": "iterators",
@@ -1845,6 +1998,15 @@
       "javascript": "switch (no native match)"
     },
     {
+      "concept": "pattern",
+      "label": "Destructure",
+      "python": "a, b = pair",
+      "rust": "let (a, b) = pair;",
+      "cpp": "auto [a,b] = pair;",
+      "csharp": "var (a, b) = pair;",
+      "javascript": "const [a, b] = pair;"
+    },
+    {
       "concept": "iterators",
       "label": "Collection transform",
       "python": "[f(x) for x in xs]",
@@ -1852,6 +2014,15 @@
       "cpp": "std::transform(xs.begin(), xs.end(), ...)",
       "csharp": "xs.Select(x => f(x))",
       "javascript": "xs.map(x => f(x))"
+    },
+    {
+      "concept": "iterators",
+      "label": "Filter",
+      "python": "[x for x in xs if p]",
+      "rust": ".iter().filter(p)",
+      "cpp": "views::filter",
+      "csharp": ".Where(p)",
+      "javascript": ".filter(p)"
     }
   ],
   "content_source_revision": "e85e7224aa8f837ef6f6fb3426e396888d4b8e83",
@@ -1889,7 +2060,8 @@
       "slug": "oop",
       "title": "OOP & Data",
       "concepts": [
-        "classes"
+        "classes",
+        "generics"
       ]
     },
     {
@@ -1930,7 +2102,44 @@
     {
       "slug": "side-by-side",
       "title": "Side-by-side",
-      "concepts": null
+      "concepts": [],
+      "examples": true
+    }
+  ],
+  "compare_examples": [
+    {
+      "title": "Iterate a collection",
+      "code": {
+        "python": "for item in items:\n    print(item)\n\nfor i, item in enumerate(items):\n    print(i, item)",
+        "rust": "for item in &items {\n    println!(\"{item}\");\n}\nfor (i, item) in items.iter().enumerate() {\n    println!(\"{i}: {item}\");\n}",
+        "cpp": "for (const auto& item : items) {\n  std::cout << item;\n}",
+        "csharp": "foreach (var item in items) {\n    Console.WriteLine(item);\n}",
+        "javascript": "for (const item of items) {\n  console.log(item);\n}\nfor (const [i, item] of items.entries()) {\n  console.log(`${i}: ${item}`);\n}"
+      }
+    },
+    {
+      "title": "Map / filter",
+      "code": {
+        "python": "squares = [x*x for x in nums]\nevens = [x for x in nums if x % 2 == 0]",
+        "rust": "let squares: Vec<_> = nums.iter()\n    .map(|x| x * x).collect();\nlet evens: Vec<_> = nums.iter()\n    .filter(|x| *x % 2 == 0).copied().collect();",
+        "cpp": "auto squares = nums\n  | std::views::transform([](int x){ return x*x; });\nauto evens = nums\n  | std::views::filter([](int x){ return x%2==0; });",
+        "csharp": "var squares = nums.Select(x => x * x).ToList();\nvar evens = nums.Where(x => x % 2 == 0).ToList();",
+        "javascript": "const squares = nums.map(x => x * x);\nconst evens = nums.filter(x => x % 2 === 0);"
+      }
+    },
+    {
+      "title": "Ownership (C++ ↔ Rust)",
+      "code": {
+        "cpp": "std::unique_ptr<T>\nstd::shared_ptr<T>\nstd::weak_ptr<T>\nT& / const T&",
+        "rust": "Box<T>  (or owned T)\nArc<T>  (or Rc<T>)\nWeak<T>\n&T / &mut T"
+      }
+    },
+    {
+      "title": "Data bags (Python ↔ C#)",
+      "code": {
+        "python": "@dataclass\nNamedTuple\ndict / list\nOptional[T] / T | None",
+        "csharp": "record\nrecord struct\nDictionary / List\nT?"
+      }
     }
   ],
   "versions": [

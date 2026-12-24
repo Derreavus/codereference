@@ -32,6 +32,22 @@ def render_compare_page(data: dict[str, Any], page_rel: str = "compare/index.htm
             for row in section_rows
         )
 
+    def render_example_rows() -> str:
+        def cell(example: dict[str, Any], slug: str) -> str:
+            code = example["code"].get(slug)
+            return f"<pre><code>{html.escape(code)}</code></pre>" if code else "<code>—</code>"
+
+        return "\n".join(
+            '<tr role="row">'
+            + f'<td class="concept" role="rowheader">{html.escape(example["title"])}</td>'
+            + "".join(
+                f'<td role="cell" data-language="{html.escape(lang["slug"], quote=True)}" hidden>{cell(example, lang["slug"])}</td>'
+                for lang in languages
+            )
+            + "</tr>"
+            for example in data.get("compare_examples", [])
+        )
+
     def matching_rows(section: dict[str, Any]) -> list[dict[str, Any]]:
         concept_filter = section.get("concepts")
         if concept_filter is None:
@@ -49,7 +65,7 @@ def render_compare_page(data: dict[str, Any], page_rel: str = "compare/index.htm
             for lang in languages
         )
         + '</tr></thead>'
-        + f'<tbody role="rowgroup">{render_rows(matching_rows(section))}</tbody></table></section>'
+        + f'<tbody role="rowgroup">{render_example_rows() if section.get("examples") else render_rows(matching_rows(section))}</tbody></table></section>'
         for section in compare_sections
     )
 

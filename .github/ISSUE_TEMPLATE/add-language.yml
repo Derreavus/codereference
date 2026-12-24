@@ -78,138 +78,271 @@ body:
   - type: "input"
     id: "field-10"
     attributes:
+      label: "Compare: Variable"
+      description: "One line of code in this language for: Variables & Assignment. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-11"
+    attributes:
+      label: "Compare: Constant"
+      description: "One line of code in this language for: Variables & Assignment. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-12"
+    attributes:
+      label: "Compare: String literal"
+      description: "One line of code in this language for: Variables & Assignment. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-13"
+    attributes:
+      label: "Compare: Print"
+      description: "One line of code in this language for: Variables & Assignment. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-14"
+    attributes:
+      label: "Compare: Comment"
+      description: "One line of code in this language for: Variables & Assignment. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-15"
+    attributes:
       label: "Compare: Conditional"
       description: "One line of code in this language for: Control Flow. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-11"
+    id: "field-16"
     attributes:
       label: "Compare: Integer"
       description: "One line of code in this language for: Data Types. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-12"
+    id: "field-17"
     attributes:
       label: "Compare: Float"
       description: "One line of code in this language for: Data Types. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-13"
+    id: "field-18"
     attributes:
       label: "Compare: String"
       description: "One line of code in this language for: Data Types. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-14"
+    id: "field-19"
+    attributes:
+      label: "Compare: String (borrowed)"
+      description: "One line of code in this language for: Data Types. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-20"
     attributes:
       label: "Compare: Null / absence"
       description: "One line of code in this language for: Data Types. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-15"
+    id: "field-21"
     attributes:
       label: "Compare: Dynamic array"
       description: "One line of code in this language for: Collections. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-16"
+    id: "field-22"
     attributes:
       label: "Compare: Map"
       description: "One line of code in this language for: Collections. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-17"
+    id: "field-23"
     attributes:
       label: "Compare: Set"
       description: "One line of code in this language for: Collections. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-18"
+    id: "field-24"
+    attributes:
+      label: "Compare: Queue"
+      description: "One line of code in this language for: Collections. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-25"
     attributes:
       label: "Compare: Function declaration"
       description: "One line of code in this language for: Functions. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-19"
+    id: "field-26"
     attributes:
       label: "Compare: Lambda"
       description: "One line of code in this language for: Functions. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-20"
+    id: "field-27"
     attributes:
       label: "Compare: Class"
       description: "One line of code in this language for: Classes & OOP. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-21"
+    id: "field-28"
     attributes:
       label: "Compare: Value object"
       description: "One line of code in this language for: Classes & OOP. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-22"
+    id: "field-29"
     attributes:
       label: "Compare: Interface / trait"
       description: "One line of code in this language for: Classes & OOP. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-23"
+    id: "field-30"
+    attributes:
+      label: "Compare: Generics"
+      description: "One line of code in this language for: Generics & Type Hints. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-31"
     attributes:
       label: "Compare: Ownership / lifetime"
       description: "One line of code in this language for: Ownership & Lifetimes. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-24"
+    id: "field-32"
+    attributes:
+      label: "Compare: Exclusive ownership"
+      description: "One line of code in this language for: Ownership & Lifetimes. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-33"
+    attributes:
+      label: "Compare: Shared ownership"
+      description: "One line of code in this language for: Ownership & Lifetimes. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-34"
+    attributes:
+      label: "Compare: Borrow / view"
+      description: "One line of code in this language for: Ownership & Lifetimes. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-35"
     attributes:
       label: "Compare: Exception handling"
       description: "One line of code in this language for: Exceptions. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-25"
+    id: "field-36"
     attributes:
-      label: "Compare: Async entry"
+      label: "Compare: Throw / raise"
+      description: "One line of code in this language for: Exceptions. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-37"
+    attributes:
+      label: "Compare: Catch"
+      description: "One line of code in this language for: Exceptions. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-38"
+    attributes:
+      label: "Compare: Result type"
+      description: "One line of code in this language for: Exceptions. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-39"
+    attributes:
+      label: "Compare: Propagate"
+      description: "One line of code in this language for: Exceptions. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-40"
+    attributes:
+      label: "Compare: Async function"
       description: "One line of code in this language for: Async / Await. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-26"
+    id: "field-41"
+    attributes:
+      label: "Compare: Await"
+      description: "One line of code in this language for: Async / Await. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-42"
+    attributes:
+      label: "Compare: Task / future"
+      description: "One line of code in this language for: Async / Await. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-43"
     attributes:
       label: "Compare: Iteration"
       description: "One line of code in this language for: Iterators & Generators. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-27"
+    id: "field-44"
     attributes:
       label: "Compare: Pattern matching"
       description: "One line of code in this language for: Pattern Matching. Up to 200 characters."
     validations:
       required: true
   - type: "input"
-    id: "field-28"
+    id: "field-45"
+    attributes:
+      label: "Compare: Destructure"
+      description: "One line of code in this language for: Pattern Matching. Up to 200 characters."
+    validations:
+      required: true
+  - type: "input"
+    id: "field-46"
     attributes:
       label: "Compare: Collection transform"
       description: "One line of code in this language for: Iterators & Generators. Up to 200 characters."
     validations:
       required: true
+  - type: "input"
+    id: "field-47"
+    attributes:
+      label: "Compare: Filter"
+      description: "One line of code in this language for: Iterators & Generators. Up to 200 characters."
+    validations:
+      required: true
   - type: "checkboxes"
-    id: "field-29"
+    id: "field-48"
     attributes:
       label: "Concepts this language has"
       description: "Tick every shared concept the language has. At least one is needed."
@@ -241,21 +374,21 @@ body:
         - label: "Generics & Type Hints"
           required: false
   - type: "textarea"
-    id: "field-30"
+    id: "field-49"
     attributes:
       label: "Language-specific sections"
       description: "Optional. Sections that only this language has, one title per line (up to 10)."
     validations:
       required: false
   - type: "checkboxes"
-    id: "field-31"
+    id: "field-50"
     attributes:
       label: "Confirmation"
       options:
         - label: "The documentation links are official, and every value above comes from them."
           required: true
   - type: "checkboxes"
-    id: "field-32"
+    id: "field-51"
     attributes:
       label: "Reviewer checklist (maintainers only)"
       description: "Leave this unticked. A reviewer ticks it, then adds the 'verified' label."
